@@ -1,4 +1,3 @@
-//print("End \n");
 var T: int;
 var K: float;
 K:=0; T:=20;

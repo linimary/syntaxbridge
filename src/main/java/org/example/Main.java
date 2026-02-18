@@ -1,25 +1,34 @@
 package org.example;
 
-import org.antlr.v4.runtime.*;
 import org.antlr.v4.runtime.tree.*;
-import org.example.antlr.EduLangLexer;
-import org.example.antlr.EduLangParser;
+import org.example.pipeline.CodegenFacade;
+import org.example.pipeline.CompilerService;
+import org.example.pipeline.RunnerService;
+import org.example.pipeline.ParserFacade;
 
 public class Main {
 
+  private static final String INPUT_FILE = "src/main/resources/input.txt";
+  private static final String CLASS_NAME = "GeneratedProgram";
+
   public static void main(String[] args) throws Exception {
+    var parser = new ParserFacade();
+    var tree = parser.parse(INPUT_FILE);
 
-    var input = CharStreams.fromFileName("src/main/resources/input.txt");
+    var codegen = new CodegenFacade();
+    String javaCode = codegen.generate(tree);
 
-    var lexer = new EduLangLexer(input);
-    var tokens = new CommonTokenStream(lexer);
-    var parser = new EduLangParser(tokens);
+    var compiler = new CompilerService();
+    boolean success = compiler.compile(CLASS_NAME, javaCode);
 
-    var tree = parser.program();
+    if (!success) {
+      System.out.println("Compilation failed.");
+      return;
+    }
 
-    var generator = new CodeGenerator();
-    String javaCode = generator.visit(tree);
+    System.out.println("Compilation successful!");
 
-    System.out.println(javaCode);
+    var runner = new RunnerService();
+    runner.run(CLASS_NAME);
   }
 }
