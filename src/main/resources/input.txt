@@ -1,0 +1,9 @@
+//print("End \n");
+var T: int;
+var K: float;
+K:=0; T:=20;
+while ((float) K < T)
+	print("K=" + K + "\n");
+	K:=(K + 1) * 23 * (-7);
+end;
+print("End \n");
