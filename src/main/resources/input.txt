@@ -1,3 +1,4 @@
+print("------- Example 4 ------- \n");
 var T: int;
 var K: float;
 K:=0; T:=20;
@@ -5,4 +6,50 @@ while ((float) K < T)
 	print("K=" + K + "\n");
 	K:=(K + 1) * 23 * (-7);
 end;
+print("End \n");
+
+
+print("------- Test Function ------- \n");
+var N: int;
+var A: int;
+
+A := 0;
+N := 5;
+
+func increment(y: int)
+    print("Incrementing " + y);
+    y := y + 1;
+end;
+
+while (A < N)
+    print("A = " + A);
+
+    if (A == 2)
+        print("Halfway reached!");
+    else
+        print("Keep going...");
+    end;
+
+    increment(A);
+
+    A := A + 1;
+end;
+
+print("End \n");
+
+
+print("------- One More Example :) ------- \n");
+
+var X: int;
+var Y: float;
+
+X := 1;
+Y := 0;
+
+while (X <= 5)
+    Y := Y + X * 2;
+    print("X = " + X + ", Y = " + Y);
+    X := X + 1;
+end;
+
 print("End \n");

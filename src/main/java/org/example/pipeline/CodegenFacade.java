@@ -1,7 +1,7 @@
 package org.example.pipeline;
 
 import org.antlr.v4.runtime.tree.ParseTree;
-import org.example.CodeGenerator;
+import org.example.codegen.CodeGenerator;
 
 public class CodegenFacade {
 

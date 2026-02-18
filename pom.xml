@@ -18,7 +18,7 @@
     <dependency>
       <groupId>org.antlr</groupId>
       <artifactId>antlr4-runtime</artifactId>
-      <version>4.13.1</version>
+      <version>4.11.1</version>
     </dependency>
   </dependencies>
 
@@ -27,20 +27,19 @@
       <plugin>
         <groupId>org.antlr</groupId>
         <artifactId>antlr4-maven-plugin</artifactId>
-        <version>4.13.1</version>
+        <version>4.11.1</version>
         <executions>
           <execution>
             <goals>
               <goal>antlr4</goal>
             </goals>
+            <configuration>
+              <sourceDirectory>${project.basedir}/src/main/antlr4</sourceDirectory>
+              <outputDirectory>${project.basedir}/src/main/java/org/example/antlr</outputDirectory>
+              <visitor>true</visitor>
+            </configuration>
           </execution>
         </executions>
-        <configuration>
-          <sourceDirectory>${project.basedir}/src/main/antlr4</sourceDirectory>
-          <outputDirectory>${project.build.directory}/generated-sources/antlr4</outputDirectory>
-          <visitor>true</visitor>
-          <listener>false</listener>
-        </configuration>
       </plugin>
     </plugins>
   </build>
