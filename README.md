@@ -54,8 +54,14 @@ mvn clean install
 ### 2. Run the Application
 You can run the main application via your IDE or:
 
+### Command Prompt / Bash (Standard)
 ```bash
 mvn exec:java -Dexec.mainClass="org.example.Main"
+```
+
+### PowerShell (Windows)
+```powershell
+mvn exec:java "-Dexec.mainClass=org.example.Main"
 ```
 
 ### 3. Run Tests
